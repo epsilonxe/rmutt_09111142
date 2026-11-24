@@ -4,193 +4,420 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMUTT 09111142 · แคลคูลัสสำหรับวิศวกร 2</title>
-<meta name="description" content="RMUTT 09111142 Calculus for Engineers 2: lecture slides, exercises and weekly schedule.">
+<meta name="description" content="RMUTT 09111142 Calculus for Engineers 2: lecture slides, exercises, weekly schedule and course information.">
+<script>try{if(localStorage.getItem("workshop-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@600&amp;family=Sarabun:ital,wght@0,300;0,400;0,600;1,300&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@600&amp;family=Sarabun:ital,wght@0,300;0,600;1,300&amp;display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css">
+<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/cinema.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-slides" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4M12 16v4M8 20h8"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M19 19v2H6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 13l2 2 4-4"/></g></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></g></symbol>
+</svg>
+
 <nav class="topnav" aria-label="เมนูหลัก">
-  <div class="wrap">
-    <a class="brand" href="#top">09111142</a>
-    <a href="#topics">หัวข้อ</a>
-    <a href="#schedule">กำหนดการ</a>
-    <a href="#outcomes">ผลลัพธ์การเรียนรู้</a>
-    <a href="#assessment">การวัดผล</a>
-    <a href="#references">เอกสารอ้างอิง</a>
+  <div class="wrap topnav-inner">
+    <a class="brand" href="#top"><span class="brand-mark">∫</span><span>09111142</span></a>
+    <div class="navlinks">
+      <a href="#topics">หัวข้อ</a>
+      <a href="#classes">ตารางเรียน</a>
+      <a href="#schedule">กำหนดการ</a>
+      <a href="#outcomes">ผลลัพธ์การเรียนรู้</a>
+      <a href="#assessment">การวัดผล</a>
+      <a href="#references">เอกสารอ้างอิง</a>
+    </div>
+    <div id="theme-slot" class="theme-slot"></div>
   </div>
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="orb orb-1" aria-hidden="true"></div>
+  <div class="orb orb-2" aria-hidden="true"></div>
+    <!-- cinematic backdrop: assets/cinema.js draws six calculus scenes on #cine; the card names the scene and typesets its formula -->
+    <canvas class="cine" id="cine" aria-hidden="true"></canvas>
+    <div class="cine-shade" aria-hidden="true"></div>
+    <div class="cine-fx" aria-hidden="true"></div>
+    <div class="cine-card" id="cine-card" aria-hidden="true">
+      <div class="cine-tex">r = a e<sup>bθ</sup>,  A = ½ ∫ r² dθ</div>
+      <div class="cine-tag">POLAR · SPIRAL GALAXY</div>
+    </div>
+
+  <div class="wrap hero-inner">
     <p class="kicker">RMUTT · 09111142</p>
-    <h1>แคลคูลัสสำหรับวิศวกร 2</h1>
-    <p class="en">Calculus for Engineers 2</p>
-    <p class="by">ผู้ช่วยศาสตราจารย์ ดร.รัฐพรหม พรหมคำ · ภาควิชาคณิตศาสตร์และวิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์และเทคโนโลยี มหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+    <h1>แคลคูลัสสำหรับ<wbr><span class="nowrap">วิศวกร 2</span></h1>
+    <p class="hero-sub">Calculus for Engineers 2</p>
+    <p class="hero-lecturer">Asst. Prof. Ratthaprom Promkam, Dr.rer.nat. · คณะวิทยาศาสตร์และเทคโนโลยี</p>
+    <p class="hero-desc">พิกัดเชิงขั้วและสมการพาราเมตริก ฟังก์ชันค่าเวกเตอร์ เส้น ระนาบและผิวในปริภูมิสามมิติ อนุพันธ์ย่อย อนุพันธ์ระบุทิศทาง ค่าสุดขีด และอินทิกรัลหลายชั้น พร้อมการประยุกต์ทางวิศวกรรม</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="#topics">หัวข้อและเอกสาร<svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="#info">ข้อมูลรายวิชา</a>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-<section id="description">
-  <p class="eyebrow">Course Description</p>
-  <h2>คำอธิบายรายวิชา</h2>
-  <p>พิกัดเชิงขั้วและสมการอิงตัวแปรเสริม ฟังก์ชันค่าเวกเตอร์ของหนึ่งตัวแปร แคลคูลัสของฟังก์ชันค่าเวกเตอร์ของหนึ่งตัวแปร เส้น ระนาบและผิวในปริภูมิสามมิติ แคลคูลัสของฟังก์ชันค่าจริงของสองตัวแปรและการประยุกต์ แคลคูลัสของฟังก์ชันค่าจริงของหลายตัวแปรและการประยุกต์</p>
-  <p lang="en" style="color:var(--mute)">Polar coordinates and parametric equations, vector valued functions of one variable, calculus of vector valued functions of one variable, lines, planes and surfaces in three dimensional space, calculus of real valued functions of two variables and applications, calculus of real valued functions of multiple variables and applications.</p>
-</section>
+<!-- ============================================================ Topics -->
+<!-- One row per deck (teaching order) with its slides (materials/lectures/<deck>.pdf, student handout
+     built by scripts/export_public.sh in the private repo) and exercise sheet (materials/exercises/).
+     Three tabs by unit (assets/home.js); a row id is the deck name, so #polar_curves opens its tab.
+     Without JS the tab bar stays hidden and all panels show stacked. -->
+<section class="section wrap" id="topics">
+  <div class="section-head">
+    <p class="eyebrow">Topics &amp; Materials</p>
+    <h2>หัวข้อการเรียนและเอกสาร</h2>
+    <p class="lede">แต่ละหัวข้อมีสไลด์บรรยายแบบพิมพ์ 4 หน้าต่อแผ่น (handout) และแบบฝึกหัดสำหรับบางหัวข้อ จัดเป็น 3 หมวดตามเนื้อหาของรายวิชา</p>
+  </div>
 
-<section id="topics">
-  <p class="eyebrow">Topics &amp; Materials</p>
-  <h2>หัวข้อการเรียน</h2>
-  <p class="lede">สไลด์ประกอบการบรรยายเป็นไฟล์ PDF แบบพิมพ์ 4 หน้าต่อแผ่น (handout) และแบบฝึกหัดของบางหัวข้อ เรียงตามลำดับการสอน</p>
-  <ol class="topics">
-    <li class="topic">
-      <span class="num">01</span>
-      <div>
-        <h3>เส้นโค้งในระบบพิกัดเชิงขั้ว</h3>
-        <p>พิกัดเชิงขั้ว การแปลงพิกัด การวาดกราฟสมการเชิงขั้ว ความสมมาตร พื้นที่และความยาวส่วนโค้ง</p>
-        <div class="links"><a class="btn" href="materials/lectures/polar_curves.pdf" target="_blank" rel="noopener">สไลด์</a><a class="btn alt" href="materials/exercises/polar_curves_exercise_th.pdf" target="_blank" rel="noopener">แบบฝึกหัด</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">02</span>
-      <div>
-        <h3>เส้นโค้งพาราเมตริก</h3>
-        <p>สมการพาราเมตริก เส้นสัมผัสเส้นโค้ง และความยาวของเส้นโค้งพาราเมตริก</p>
-        <div class="links"><a class="btn" href="materials/lectures/parametric_curves.pdf" target="_blank" rel="noopener">สไลด์</a><a class="btn alt" href="materials/exercises/parametric_curves_exercise_th.pdf" target="_blank" rel="noopener">แบบฝึกหัด</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">03</span>
-      <div>
-        <h3>ฟังก์ชันค่าเวกเตอร์</h3>
-        <p>เวกเตอร์ ฟังก์ชันค่าเวกเตอร์ แคลคูลัสของฟังก์ชันค่าเวกเตอร์ ความยาวส่วนโค้ง เวกเตอร์สัมผัส และความโค้ง</p>
-        <div class="links"><a class="btn" href="materials/lectures/vector_valued_functions.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">04</span>
-      <div>
-        <h3>ปริภูมิสามมิติ</h3>
-        <p>พิกัดฉากสามมิติ เส้นตรง ระนาบ และพื้นผิวของสมการกำลังสอง</p>
-        <div class="links"><a class="btn" href="materials/lectures/3d_space.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">05</span>
-      <div>
-        <h3>ฟังก์ชันค่าจริงของหลายตัวแปร</h3>
-        <p>การหาค่าฟังก์ชัน และโดเมนของฟังก์ชันหลายตัวแปร</p>
-        <div class="links"><a class="btn" href="materials/lectures/multiple_var_real_functions.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">06</span>
-      <div>
-        <h3>ลิมิตและความต่อเนื่องของฟังก์ชัน</h3>
-        <p>ลิมิตและความต่อเนื่องของฟังก์ชันหลายตัวแปร</p>
-        <div class="links"><a class="btn" href="materials/lectures/limit_continuity.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">07</span>
-      <div>
-        <h3>อนุพันธ์ย่อยของฟังก์ชัน</h3>
-        <p>อนุพันธ์ย่อย กฎลูกโซ่ และอนุพันธ์ย่อยอันดับสูง</p>
-        <div class="links"><a class="btn" href="materials/lectures/partial_diff.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">08</span>
-      <div>
-        <h3>อนุพันธ์ระบุทิศทาง</h3>
-        <p>อนุพันธ์ระบุทิศทางและเกรเดียนต์</p>
-        <div class="links"><a class="btn" href="materials/lectures/diredtional_derivatives.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">09</span>
-      <div>
-        <h3>ค่าสุดขีดสัมพัทธ์</h3>
-        <p>ค่าสูงสุดและค่าต่ำสุดสัมพัทธ์ของฟังก์ชันหลายตัวแปร</p>
-        <div class="links"><a class="btn" href="materials/lectures/rel_min_max.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-    <li class="topic">
-      <span class="num">10</span>
-      <div>
-        <h3>อินทิกรัลหลายชั้น</h3>
-        <p>อินทิกรัลสองชั้นและอินทิกรัลหลายชั้น</p>
-        <div class="links"><a class="btn" href="materials/lectures/multiple_integral.pdf" target="_blank" rel="noopener">สไลด์</a></div>
-      </div>
-    </li>
-  </ol>
-</section>
+  <div class="card syllabus tabs">
+    <div class="tablist" role="tablist" aria-label="หัวข้อการเรียน" hidden>
+      <button type="button" role="tab" id="tab-curves" aria-controls="curves" aria-selected="true"><svg class="ic"><use href="#i-slides"/></svg>เส้นโค้ง<span class="tab-count">2</span></button>
+      <button type="button" role="tab" id="tab-space" aria-controls="space" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-target"/></svg>เวกเตอร์และปริภูมิ<span class="tab-count">2</span></button>
+      <button type="button" role="tab" id="tab-multivar" aria-controls="multivar" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-book"/></svg>ฟังก์ชันหลายตัวแปร<span class="tab-count">6</span></button>
+    </div>
 
-<section id="schedule">
-  <p class="eyebrow">Weekly Schedule</p>
-  <h2>กำหนดการสอน 15 สัปดาห์</h2>
-  <p class="lede">ไม่รวมสัปดาห์สอบกลางภาคและปลายภาค</p>
-  <div class="table-scroll">
-    <table>
-      <thead><tr><th>สัปดาห์</th><th>หัวข้อ</th><th>เอกสาร</th></tr></thead>
-      <tbody>
-        <tr><td>1</td><td>พิกัดเชิงขั้ว การแปลงพิกัด</td><td><a href="materials/lectures/polar_curves.pdf">เส้นโค้งเชิงขั้ว</a></td></tr>
-        <tr><td>2</td><td>เส้นโค้งเชิงขั้ว ความสมมาตรและกราฟ</td><td><a href="materials/lectures/polar_curves.pdf">เส้นโค้งเชิงขั้ว</a></td></tr>
-        <tr><td>3</td><td>พื้นที่และความยาวส่วนโค้งในพิกัดเชิงขั้ว ทบทวน</td><td><a href="materials/lectures/polar_curves.pdf">สไลด์</a> · <a href="materials/exercises/polar_curves_exercise_th.pdf">แบบฝึกหัด</a></td></tr>
-        <tr><td>4</td><td>สมการพาราเมตริก เส้นสัมผัส</td><td><a href="materials/lectures/parametric_curves.pdf">เส้นโค้งพาราเมตริก</a></td></tr>
-        <tr><td>5</td><td>ความยาวของเส้นโค้งพาราเมตริก; ควิซครั้งที่ 1</td><td><a href="materials/lectures/parametric_curves.pdf">สไลด์</a> · <a href="materials/exercises/parametric_curves_exercise_th.pdf">แบบฝึกหัด</a></td></tr>
-        <tr><td>6</td><td>เวกเตอร์ และฟังก์ชันค่าเวกเตอร์</td><td><a href="materials/lectures/vector_valued_functions.pdf">ฟังก์ชันค่าเวกเตอร์</a></td></tr>
-        <tr><td>7</td><td>ลิมิต อนุพันธ์ และอินทิกรัลของฟังก์ชันค่าเวกเตอร์</td><td><a href="materials/lectures/vector_valued_functions.pdf">ฟังก์ชันค่าเวกเตอร์</a></td></tr>
-        <tr><td>8</td><td>ความยาวส่วนโค้ง เวกเตอร์สัมผัส ความโค้ง</td><td><a href="materials/lectures/vector_valued_functions.pdf">ฟังก์ชันค่าเวกเตอร์</a></td></tr>
-        <tr><td>9</td><td>พิกัดฉากสามมิติ เส้นตรง</td><td><a href="materials/lectures/3d_space.pdf">ปริภูมิสามมิติ</a></td></tr>
-        <tr><td>10</td><td>ระนาบ พื้นผิวของสมการกำลังสอง; ควิซครั้งที่ 2</td><td><a href="materials/lectures/3d_space.pdf">ปริภูมิสามมิติ</a></td></tr>
-        <tr><td>11</td><td>ฟังก์ชันหลายตัวแปร โดเมน ลิมิต ความต่อเนื่อง</td><td><a href="materials/lectures/multiple_var_real_functions.pdf">หลายตัวแปร</a> · <a href="materials/lectures/limit_continuity.pdf">ลิมิต</a></td></tr>
-        <tr><td>12</td><td>อนุพันธ์ย่อย กฎลูกโซ่ อนุพันธ์อันดับสูง</td><td><a href="materials/lectures/partial_diff.pdf">อนุพันธ์ย่อย</a></td></tr>
-        <tr><td>13</td><td>อนุพันธ์ระบุทิศทาง เกรเดียนต์</td><td><a href="materials/lectures/diredtional_derivatives.pdf">อนุพันธ์ระบุทิศทาง</a></td></tr>
-        <tr><td>14</td><td>ค่าสุดขีดสัมพัทธ์</td><td><a href="materials/lectures/rel_min_max.pdf">ค่าสุดขีดสัมพัทธ์</a></td></tr>
-        <tr><td>15</td><td>อินทิกรัลหลายชั้น ทบทวน</td><td><a href="materials/lectures/multiple_integral.pdf">อินทิกรัลหลายชั้น</a></td></tr>
-      </tbody>
-    </table>
+    <div class="tabpanel" role="tabpanel" id="curves" aria-labelledby="tab-curves" tabindex="0">
+    <h3 class="panel-title">เส้นโค้ง</h3>
+    <ol class="topics">
+        <li class="topic-row" id="polar_curves">
+          <div class="topic-main">
+            <span class="num">01</span>
+            <div>
+              <h4 class="lec-title">เส้นโค้งในระบบพิกัดเชิงขั้ว</h4>
+              <p class="lec-desc">พิกัดเชิงขั้ว การแปลงพิกัด การวาดกราฟสมการเชิงขั้ว ความสมมาตร พื้นที่และความยาวส่วนโค้ง</p>
+              <p class="lec-links"><a href="materials/lectures/polar_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <a class="ws-link" href="materials/exercises/polar_curves_exercise_th.pdf" target="_blank" rel="noopener"><span class="ws-num">01</span><span class="ws-name">แบบฝึกหัดเส้นโค้งเชิงขั้ว</span><svg class="ic ws-go"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="topic-row" id="parametric_curves">
+          <div class="topic-main">
+            <span class="num">02</span>
+            <div>
+              <h4 class="lec-title">เส้นโค้งพาราเมตริก</h4>
+              <p class="lec-desc">สมการพาราเมตริก เส้นสัมผัสเส้นโค้ง และความยาวของเส้นโค้งพาราเมตริก</p>
+              <p class="lec-links"><a href="materials/lectures/parametric_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <a class="ws-link" href="materials/exercises/parametric_curves_exercise_th.pdf" target="_blank" rel="noopener"><span class="ws-num">02</span><span class="ws-name">แบบฝึกหัดเส้นโค้งพาราเมตริก</span><svg class="ic ws-go"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+    </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="space" aria-labelledby="tab-space" tabindex="0">
+    <h3 class="panel-title">เวกเตอร์และปริภูมิสามมิติ</h3>
+    <ol class="topics">
+        <li class="topic-row" id="vector_valued_functions">
+          <div class="topic-main">
+            <span class="num">03</span>
+            <div>
+              <h4 class="lec-title">ฟังก์ชันค่าเวกเตอร์</h4>
+              <p class="lec-desc">เวกเตอร์ ฟังก์ชันค่าเวกเตอร์ แคลคูลัสของฟังก์ชันค่าเวกเตอร์ ความยาวส่วนโค้ง เวกเตอร์สัมผัส และความโค้ง</p>
+              <p class="lec-links"><a href="materials/lectures/vector_valued_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="3d_space">
+          <div class="topic-main">
+            <span class="num">04</span>
+            <div>
+              <h4 class="lec-title">ปริภูมิสามมิติ</h4>
+              <p class="lec-desc">พิกัดฉากสามมิติ เส้นตรง ระนาบ และพื้นผิวของสมการกำลังสอง</p>
+              <p class="lec-links"><a href="materials/lectures/3d_space.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+    </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="multivar" aria-labelledby="tab-multivar" tabindex="0">
+    <h3 class="panel-title">ฟังก์ชันหลายตัวแปร</h3>
+    <ol class="topics">
+        <li class="topic-row" id="multiple_var_real_functions">
+          <div class="topic-main">
+            <span class="num">05</span>
+            <div>
+              <h4 class="lec-title">ฟังก์ชันค่าจริงของหลายตัวแปร</h4>
+              <p class="lec-desc">การหาค่าฟังก์ชัน และโดเมนของฟังก์ชันหลายตัวแปร</p>
+              <p class="lec-links"><a href="materials/lectures/multiple_var_real_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="limit_continuity">
+          <div class="topic-main">
+            <span class="num">06</span>
+            <div>
+              <h4 class="lec-title">ลิมิตและความต่อเนื่องของฟังก์ชัน</h4>
+              <p class="lec-desc">ลิมิตและความต่อเนื่องของฟังก์ชันหลายตัวแปร</p>
+              <p class="lec-links"><a href="materials/lectures/limit_continuity.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="partial_diff">
+          <div class="topic-main">
+            <span class="num">07</span>
+            <div>
+              <h4 class="lec-title">อนุพันธ์ย่อยของฟังก์ชัน</h4>
+              <p class="lec-desc">อนุพันธ์ย่อย กฎลูกโซ่ และอนุพันธ์ย่อยอันดับสูง</p>
+              <p class="lec-links"><a href="materials/lectures/partial_diff.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="diredtional_derivatives">
+          <div class="topic-main">
+            <span class="num">08</span>
+            <div>
+              <h4 class="lec-title">อนุพันธ์ระบุทิศทาง</h4>
+              <p class="lec-desc">อนุพันธ์ระบุทิศทางและเกรเดียนต์</p>
+              <p class="lec-links"><a href="materials/lectures/diredtional_derivatives.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="rel_min_max">
+          <div class="topic-main">
+            <span class="num">09</span>
+            <div>
+              <h4 class="lec-title">ค่าสุดขีดสัมพัทธ์</h4>
+              <p class="lec-desc">ค่าสูงสุดและค่าต่ำสุดสัมพัทธ์ของฟังก์ชันหลายตัวแปร</p>
+              <p class="lec-links"><a href="materials/lectures/rel_min_max.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+        <li class="topic-row" id="multiple_integral">
+          <div class="topic-main">
+            <span class="num">10</span>
+            <div>
+              <h4 class="lec-title">อินทิกรัลหลายชั้น</h4>
+              <p class="lec-desc">อินทิกรัลสองชั้นและอินทิกรัลหลายชั้น</p>
+              <p class="lec-links"><a href="materials/lectures/multiple_integral.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
+            </div>
+          </div>
+          <div class="topic-ws">
+            <p class="ws-label">แบบฝึกหัด</p>
+            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          </div>
+        </li>
+    </ol>
+    </div>
   </div>
 </section>
 
-<section id="outcomes">
-  <p class="eyebrow">Learning Outcomes</p>
-  <h2>ผลลัพธ์การเรียนรู้ระดับรายวิชา</h2>
-  <p class="todo"><strong>ร่าง:</strong> สรุปจากคำอธิบายรายวิชา ผู้สอนควรตรวจสอบให้ตรงกับ มคอ.3 ก่อนเผยแพร่</p>
-  <p>เมื่อจบรายวิชานี้ นักศึกษาจะสามารถ</p>
-  <ol>
-    <li>แปลงพิกัดและเขียนกราฟเส้นโค้งในระบบพิกัดเชิงขั้ว และคำนวณพื้นที่และความยาวส่วนโค้งได้</li>
-    <li>วิเคราะห์เส้นโค้งพาราเมตริก หาเส้นสัมผัสและความยาวส่วนโค้งได้</li>
-    <li>คำนวณลิมิต อนุพันธ์ และอินทิกรัลของฟังก์ชันค่าเวกเตอร์ รวมถึงความโค้งได้</li>
-    <li>อธิบายเส้นตรง ระนาบ และพื้นผิวกำลังสองในปริภูมิสามมิติได้</li>
-    <li>หาลิมิต อนุพันธ์ย่อย อนุพันธ์ระบุทิศทาง และค่าสุดขีดสัมพัทธ์ของฟังก์ชันหลายตัวแปร และประยุกต์กับปัญหาทางวิศวกรรมได้</li>
-    <li>คำนวณอินทิกรัลหลายชั้นได้</li>
-  </ol>
-</section>
+<!-- ============================================================ Course info (tabs) -->
+<!-- Without JS the tab bar stays hidden and all four panels show stacked; assets/home.js turns it
+     into tabs. Panel ids (#schedule, #outcomes, #assessment, #references) are the nav-link targets. -->
+<section class="section wrap" id="info">
+  <div class="section-head">
+    <p class="eyebrow">Course info</p>
+    <h2>ข้อมูลรายวิชา</h2>
+  </div>
+  <div class="card tabs">
+    <div class="tablist" role="tablist" aria-label="ข้อมูลรายวิชา" hidden>
+      <button type="button" role="tab" id="tab-classes" aria-controls="classes" aria-selected="true"><svg class="ic"><use href="#i-pin"/></svg>ตารางเรียน</button>
+      <button type="button" role="tab" id="tab-schedule" aria-controls="schedule" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-clock"/></svg>กำหนดการ</button>
+      <button type="button" role="tab" id="tab-outcomes" aria-controls="outcomes" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-target"/></svg>ผลลัพธ์การเรียนรู้</button>
+      <button type="button" role="tab" id="tab-assessment" aria-controls="assessment" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-check"/></svg>การวัดผล</button>
+      <button type="button" role="tab" id="tab-references" aria-controls="references" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-book"/></svg>เอกสารอ้างอิง</button>
+    </div>
 
-<section id="assessment">
-  <p class="eyebrow">Assessment</p>
-  <h2>การวัดผลการเรียน</h2>
-  <p class="todo"><strong>รอข้อมูล:</strong> สัดส่วนคะแนน วันสอบ และเกณฑ์การให้ผลการเรียนจะประกาศภายหลัง</p>
-</section>
+    <div class="tabpanel" role="tabpanel" id="classes" aria-labelledby="tab-classes" tabindex="0">
+      <h3 class="panel-title">ตารางเรียน</h3>
+      <div class="table-scroll compact">
+        <table class="tbl fit">
+          <thead><tr><th>Section</th><th>วัน</th><th>เวลา</th><th>ห้อง</th><th>LINE</th></tr></thead>
+          <tbody>
+<tr><td>08</td><td>พุธ</td><td>09:00–12:00</td><td>รป 7-18</td><td><a href="https://line.me/ti/g/G6cx5AXu4e" target="_blank" rel="noopener">เข้ากลุ่ม LINE</a></td></tr>
+<tr><td>18</td><td>พุธ</td><td>13:00–16:00</td><td>รป 7-18</td><td><a href="https://line.me/ti/g/Gp6TkQHZUd" target="_blank" rel="noopener">เข้ากลุ่ม LINE</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
 
-<section id="references">
-  <p class="eyebrow">References</p>
-  <h2>เอกสารอ้างอิง</h2>
-  <p class="todo"><strong>ร่าง:</strong> รายชื่อหนังสือที่แนะนำ ผู้สอนควรตรวจสอบก่อนเผยแพร่</p>
-  <ul class="books">
-    <li lang="en">James Stewart. <i>Calculus</i>. Cengage Learning.</li>
-    <li lang="en">George B. Thomas Jr., Maurice D. Weir, Joel Hass. <i>Thomas' Calculus</i>. Pearson.</li>
-  </ul>
+    <div class="tabpanel" role="tabpanel" id="schedule" aria-labelledby="tab-schedule" tabindex="0">
+      <h3 class="panel-title">กำหนดการสอน</h3>
+      <div class="panel-grid panel-grid-wide">
+        <div>
+                <p>กำหนดการสอน 15 สัปดาห์ (ไม่รวมสัปดาห์สอบกลางภาคและปลายภาค) สไลด์และแบบฝึกหัดอยู่ในส่วนหัวข้อการเรียนและเอกสารด้านบน</p>
+          <div class="table-scroll">
+            <table class="tbl fit topics">
+              <thead><tr><th>สัปดาห์</th><th>หัวข้อที่สอน</th></tr></thead>
+              <tbody>
+<tr><td>1</td><td>ทำความรู้จักระบบพิกัดเชิงขั้ว วิธีระบุตำแหน่งของจุด และการแปลงระหว่างพิกัดเชิงขั้วกับพิกัดฉาก</td></tr>
+<tr><td>2</td><td>วาดกราฟสมการเชิงขั้ว โดยพิจารณาความสมมาตรและรูปร่างของเส้นโค้งแต่ละแบบ</td></tr>
+<tr><td>3</td><td>คำนวณพื้นที่และความยาวส่วนโค้งของเส้นโค้งในพิกัดเชิงขั้ว พร้อมทบทวนเนื้อหาที่ผ่านมา</td></tr>
+<tr><td>4</td><td>เรียนรู้สมการพาราเมตริกของเส้นโค้ง และการหาเส้นสัมผัสเส้นโค้ง</td></tr>
+<tr><td>5</td><td>หาความยาวของเส้นโค้งพาราเมตริก และฝึกทำแบบฝึกหัดเส้นโค้งพาราเมตริก</td></tr>
+<tr><td>6</td><td>ทบทวนเวกเตอร์ และทำความรู้จักฟังก์ชันค่าเวกเตอร์พร้อมการเขียนกราฟของเส้นโค้งในปริภูมิ</td></tr>
+<tr><td>7</td><td>หาลิมิต อนุพันธ์ และอินทิกรัลของฟังก์ชันค่าเวกเตอร์</td></tr>
+<tr><td>8</td><td>หาความยาวส่วนโค้ง เวกเตอร์สัมผัสหนึ่งหน่วย และความโค้งของเส้นโค้งในปริภูมิ</td></tr>
+<tr><td>9</td><td>ศึกษาระบบพิกัดฉากสามมิติ และสมการของเส้นตรงในปริภูมิสามมิติ</td></tr>
+<tr><td>10</td><td>ศึกษาสมการของระนาบ และพื้นผิวของสมการกำลังสองชนิดต่าง ๆ</td></tr>
+<tr><td>11</td><td>ทำความรู้จักฟังก์ชันหลายตัวแปร การหาโดเมน ตลอดจนลิมิตและความต่อเนื่อง</td></tr>
+<tr><td>12</td><td>หาอนุพันธ์ย่อย ใช้กฎลูกโซ่ และหาอนุพันธ์ย่อยอันดับสูง</td></tr>
+<tr><td>13</td><td>หาอนุพันธ์ระบุทิศทางและเกรเดียนต์ พร้อมความหมายเชิงเรขาคณิต</td></tr>
+<tr><td>14</td><td>หาค่าสูงสุดและค่าต่ำสุดสัมพัทธ์ของฟังก์ชันหลายตัวแปร</td></tr>
+<tr><td>15</td><td>คำนวณอินทิกรัลสองชั้นและอินทิกรัลหลายชั้น พร้อมทบทวนเนื้อหาทั้งรายวิชา</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h4 class="sub">การสอบ</h4>
+          <ul class="exams">
+            <li><span class="date"><small>ม.ค. 2570</small><b>18</b></span><span><strong>สอบกลางภาค</strong><br><span class="meta">09:00–12:00</span></span></li>
+            <li><span class="date"><small>มี.ค. 2570</small><b>15</b></span><span><strong>สอบปลายภาค</strong><br><span class="meta">09:00–12:00</span></span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Draft derived from the course description; check against the official course specification (มคอ.3). -->
+    <div class="tabpanel" role="tabpanel" id="outcomes" aria-labelledby="tab-outcomes" tabindex="0">
+      <h3 class="panel-title">ผลลัพธ์การเรียนรู้ระดับรายวิชา</h3>
+      <p>เมื่อจบรายวิชานี้ นักศึกษาจะสามารถ</p>
+      <ol class="clos">
+        <li><span class="clo-id">CLO1</span><div><strong>เส้นโค้งเชิงขั้ว</strong><p>แปลงพิกัดและเขียนกราฟเส้นโค้งในระบบพิกัดเชิงขั้ว และคำนวณพื้นที่และความยาวส่วนโค้งได้</p></div></li>
+        <li><span class="clo-id">CLO2</span><div><strong>เส้นโค้งพาราเมตริก</strong><p>วิเคราะห์เส้นโค้งพาราเมตริก หาเส้นสัมผัสและความยาวส่วนโค้งได้</p></div></li>
+        <li><span class="clo-id">CLO3</span><div><strong>ฟังก์ชันค่าเวกเตอร์</strong><p>คำนวณลิมิต อนุพันธ์ และอินทิกรัลของฟังก์ชันค่าเวกเตอร์ รวมถึงความโค้งได้</p></div></li>
+        <li><span class="clo-id">CLO4</span><div><strong>ปริภูมิสามมิติ</strong><p>อธิบายเส้นตรง ระนาบ และพื้นผิวกำลังสองในปริภูมิสามมิติได้</p></div></li>
+        <li><span class="clo-id">CLO5</span><div><strong>แคลคูลัสของหลายตัวแปร</strong><p>หาลิมิต อนุพันธ์ย่อย อนุพันธ์ระบุทิศทาง และค่าสุดขีดสัมพัทธ์ของฟังก์ชันหลายตัวแปร และประยุกต์กับปัญหาทางวิศวกรรมได้</p></div></li>
+        <li><span class="clo-id">CLO6</span><div><strong>อินทิกรัลหลายชั้น</strong><p>คำนวณอินทิกรัลหลายชั้นได้</p></div></li>
+      </ol>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="assessment" aria-labelledby="tab-assessment" tabindex="0">
+      <h3 class="panel-title">การวัดผลการเรียน</h3>
+      <div class="panel-grid">
+        <div>
+          <p>สัดส่วนคะแนนและเกณฑ์การให้ผลการเรียน จะประกาศในชั้นเรียนและปรับปรุงในหน้านี้</p>
+          <ul class="scores">
+            <li><span>การสอบกลางภาค</span><b>TBA</b><i style="--w:0%"></i></li>
+            <li><span>การสอบปลายภาค</span><b>TBA</b><i style="--w:0%"></i></li>
+            <li><span>แบบฝึกหัดและงานที่ได้รับมอบหมาย</span><b>TBA</b><i style="--w:0%"></i></li>
+          </ul>
+        </div>
+        <div>
+          <p class="callout">ผลการเรียนเป็นไปตามประกาศของรายวิชาและระเบียบของมหาวิทยาลัยเทคโนโลยีราชมงคลธัญบุรี</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabpanel" role="tabpanel" id="references" aria-labelledby="tab-references" tabindex="0">
+      <h3 class="panel-title">เอกสารอ้างอิง</h3>
+      <!-- One card per book: local cover (assets/covers/, resized from the publisher image), facts, a Thai note,
+           a link, and its citations in div.cites (always hidden; assets/home.js builds the copy chips from it). -->
+      <ul class="books">
+        <li class="book">
+          <img class="cover" src="assets/covers/stewart_calculus_9e.jpg" width="240" height="307" alt="ปกหนังสือ Calculus: Early Transcendentals, 9th edition" loading="lazy">
+          <div class="book-body">
+            <span class="book-badge paid">จำหน่าย</span>
+            <h4 class="book-title" lang="en">Calculus: Early Transcendentals</h4>
+            <p class="book-meta" lang="en">James Stewart, Daniel Clegg, Saleem Watson<br>9th ed. · Cengage · 2020<br>ISBN 978-1-337-61392-7</p>
+            <p class="book-note">ตำราแคลคูลัสมาตรฐาน ครอบคลุมพิกัดเชิงขั้ว เส้นโค้งพาราเมตริก ฟังก์ชันค่าเวกเตอร์ อนุพันธ์ย่อย และอินทิกรัลหลายชั้น</p>
+            <div class="cites" hidden>
+              <p data-style="APA">Stewart, J., Clegg, D., &amp; Watson, S. (2020). <i>Calculus: Early transcendentals</i> (9th ed.). Cengage.</p>
+              <p data-style="IEEE">J. Stewart, D. Clegg, and S. Watson, <i>Calculus: Early Transcendentals</i>, 9th ed. Boston, MA, USA: Cengage, 2020.</p>
+              <p data-style="Chicago">Stewart, James, Daniel Clegg, and Saleem Watson. <i>Calculus: Early Transcendentals</i>. 9th ed. Boston: Cengage, 2020.</p>
+              <pre data-style="BibTeX">@book{stewart2020calculus,
+  author    = {James Stewart and Daniel Clegg and Saleem Watson},
+  title     = {Calculus: Early Transcendentals},
+  edition   = {9},
+  publisher = {Cengage},
+  address   = {Boston, MA},
+  year      = {2020},
+  isbn      = {978-1-337-61392-7}
+}</pre>
+            </div>
+            <div class="book-actions">
+              <a class="book-btn" href="https://www.cengage.com/c/calculus-early-transcendentals-9e-stewart/9781337613927" target="_blank" rel="noopener">หน้าสำนักพิมพ์<svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+        <li class="book">
+          <img class="cover" src="assets/covers/thomas_calculus_14e.jpg" width="240" height="308" alt="ปกหนังสือ Thomas' Calculus, 14th edition" loading="lazy">
+          <div class="book-body">
+            <span class="book-badge paid">จำหน่าย</span>
+            <h4 class="book-title" lang="en">Thomas' Calculus</h4>
+            <p class="book-meta" lang="en">Joel Hass, Christopher Heil, Maurice Weir<br>14th ed. · Pearson · 2018<br>ISBN 978-0-13-443898-6</p>
+            <p class="book-note">ตำราแคลคูลัสที่เน้นการประยุกต์ทางวิทยาศาสตร์และวิศวกรรม มีโจทย์ฝึกหัดจำนวนมาก</p>
+            <div class="cites" hidden>
+              <p data-style="APA">Hass, J., Heil, C., &amp; Weir, M. D. (2018). <i>Thomas&#8217; calculus</i> (14th ed.). Pearson.</p>
+              <p data-style="IEEE">J. Hass, C. Heil, and M. D. Weir, <i>Thomas&#8217; Calculus</i>, 14th ed. New York, NY, USA: Pearson, 2018.</p>
+              <p data-style="Chicago">Hass, Joel, Christopher Heil, and Maurice D. Weir. <i>Thomas&#8217; Calculus</i>. 14th ed. New York: Pearson, 2018.</p>
+              <pre data-style="BibTeX">@book{hass2018thomas,
+  author    = {Joel Hass and Christopher Heil and Maurice D. Weir},
+  title     = {Thomas' Calculus},
+  edition   = {14},
+  publisher = {Pearson},
+  address   = {New York, NY},
+  year      = {2018},
+  isbn      = {978-0-13-443898-6}
+}</pre>
+            </div>
+            <div class="book-actions">
+              <a class="book-btn" href="https://openlibrary.org/isbn/9780134438986" target="_blank" rel="noopener">ข้อมูลหนังสือ<svg class="ic"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
 </section>
 
 </main>
 
-<footer>
-  <div class="wrap">© epsilonxe · เอกสารประกอบการสอนรายวิชา 09111142 · <a href="https://github.com/epsilonxe/rmutt_09111142">GitHub</a></div>
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span><b>RMUTT 09111142</b> · แคลคูลัสสำหรับวิศวกร 2</span>
+    <span><a href="LICENSE" target="_blank" rel="noopener">License</a></span>
+  </div>
 </footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" defer></script>
+<script src="assets/home.js" defer></script>
+<script src="assets/cinema.js" defer></script>
 </body>
 </html>

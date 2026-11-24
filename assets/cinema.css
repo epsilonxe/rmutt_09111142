@@ -1,0 +1,35 @@
+/* Cinematic hero backdrop (assets/cinema.js): canvas + shade + caption. Loaded after home.css. */
+.hero { background: #06080d; min-height: 560px; }
+.cine { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+.cine-shade { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(6,8,13,.92) 0%, rgba(6,8,13,.7) 34%, rgba(6,8,13,.05) 62%, rgba(6,8,13,0) 100%),
+    radial-gradient(ellipse at 72% 38%, rgba(6,8,13,0) 38%, rgba(3,4,8,.62) 100%); }
+.cine-fx { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55; mix-blend-mode: overlay;
+  background:
+    repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 3px),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.hero.paused .orb { animation-play-state: paused; }
+.hero .orb { opacity: .55; }
+
+/* Formula under the graphics: no box, just light in the scene's colour (--c is set per scene by cinema.js).
+   --wipe / --blur / --w drive the left-to-right write-on; defaults show everything. */
+.cine-card { --c: 94,231,255; --wipe: 115; --blur: 0; --w: 1;
+  position: absolute; z-index: 1; right: max(24px, calc((100vw - 1180px) / 2)); bottom: 168px; width: min(460px, 38vw);
+  text-align: center; color: #fff; pointer-events: none; transition: opacity .12s linear; }
+.cine-card::before { content: ""; position: absolute; inset: -34px -70px; z-index: -1; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(4,6,11,.32) 0%, rgba(4,6,11,.16) 42%, rgba(4,6,11,0) 72%); }
+.cine-tex { min-height: 2.6em; font-size: 1.12rem; overflow: visible;
+  color: #fff; color: color-mix(in srgb, #fff 72%, rgb(var(--c)));
+  text-shadow: 0 0 5px rgba(var(--c), .95), 0 0 20px rgba(var(--c), .6), 0 0 44px rgba(var(--c), .3);
+  -webkit-mask-image: linear-gradient(90deg, #000 calc(var(--wipe) * 1%), transparent calc(var(--wipe) * 1% + 14%));
+          mask-image: linear-gradient(90deg, #000 calc(var(--wipe) * 1%), transparent calc(var(--wipe) * 1% + 14%));
+  filter: blur(calc(var(--blur) * 1px)); }
+.cine-tex .katex-display { margin: .1em 0; }
+.cine-tex .katex { font-size: 1.18em; }
+.cine-tag { margin-top: 2px; font: 600 .64rem/1 var(--head); letter-spacing: .34em; text-transform: uppercase;
+  color: rgb(var(--c)); opacity: calc(var(--w) * .55); text-shadow: 0 0 10px rgba(var(--c), .6); }
+
+@media (max-width: 1079px) { .cine-card { display: none; } .cine-shade { background: linear-gradient(180deg, rgba(6,8,13,.8), rgba(6,8,13,.55)); } }
+@media (prefers-reduced-motion: reduce) { .cine-fx { display: none; } }
+@media print { .cine, .cine-shade, .cine-fx, .cine-card { display: none !important; } }
