@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RMUTT 09111142 · แคลคูลัสสำหรับวิศวกร 2</title>
-<meta name="description" content="RMUTT 09111142 Calculus for Engineers 2: lecture slides, exercises, weekly schedule and course information.">
+<meta name="description" content="RMUTT 09111142 Calculus for Engineers 2: lecture slides, video lessons, exercises, weekly schedule and course information.">
 <script>try{if(localStorage.getItem("workshop-theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,6 +17,7 @@
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="i-slides" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 4h18M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4M12 16v4M8 20h8"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 21V5M19 19v2H6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5-5.5 3.5z"/></g></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
@@ -68,15 +69,17 @@
 <main>
 
 <!-- ============================================================ Topics -->
-<!-- One row per deck (teaching order) with its slides (materials/lectures/<deck>.pdf, student handout
-     built by scripts/export_public.sh in the private repo) and exercise sheet (materials/exercises/).
+<!-- One row per deck (teaching order): title and description, then .mats pill links (slides are
+     materials/lectures/<deck>.pdf, student handout built by scripts/export_public.sh in the private repo;
+     exercise sheets are in materials/exercises/). A deck with lesson videos adds a full-width .videos block:
+     a YouTube playlist link and one .ep card per episode (text and icon only, nothing loads from YouTube).
      Three tabs by unit (assets/home.js); a row id is the deck name, so #polar_curves opens its tab.
      Without JS the tab bar stays hidden and all panels show stacked. -->
 <section class="section wrap" id="topics">
   <div class="section-head">
     <p class="eyebrow">Topics &amp; Materials</p>
     <h2>หัวข้อการเรียนและเอกสาร</h2>
-    <p class="lede">แต่ละหัวข้อมีสไลด์บรรยายแบบพิมพ์ 4 หน้าต่อแผ่น (handout) และแบบฝึกหัดสำหรับบางหัวข้อ จัดเป็น 3 หมวดตามเนื้อหาของรายวิชา</p>
+    <p class="lede">แต่ละหัวข้อมีสไลด์บรรยายแบบพิมพ์ 4 หน้าต่อแผ่น (handout) พร้อมวิดีโอบทเรียนและแบบฝึกหัดสำหรับบางหัวข้อ จัดเป็น 3 หมวดตามเนื้อหาของรายวิชา</p>
   </div>
 
   <div class="card syllabus tabs">
@@ -95,12 +98,11 @@
             <div>
               <h4 class="lec-title">เส้นโค้งในระบบพิกัดเชิงขั้ว</h4>
               <p class="lec-desc">พิกัดเชิงขั้ว การแปลงพิกัด การวาดกราฟสมการเชิงขั้ว ความสมมาตร พื้นที่และความยาวส่วนโค้ง</p>
-              <p class="lec-links"><a href="materials/lectures/polar_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <a class="ws-link" href="materials/exercises/polar_curves_exercise_th.pdf" target="_blank" rel="noopener"><span class="ws-num">01</span><span class="ws-name">แบบฝึกหัดเส้นโค้งเชิงขั้ว</span><svg class="ic ws-go"><use href="#i-arrow"/></svg></a>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/polar_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <a class="mat" href="materials/exercises/polar_curves_exercise.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-book"/></svg>แบบฝึกหัด</a>
           </div>
         </li>
         <li class="topic-row" id="parametric_curves">
@@ -109,12 +111,11 @@
             <div>
               <h4 class="lec-title">เส้นโค้งพาราเมตริก</h4>
               <p class="lec-desc">สมการพาราเมตริก เส้นสัมผัสเส้นโค้ง และความยาวของเส้นโค้งพาราเมตริก</p>
-              <p class="lec-links"><a href="materials/lectures/parametric_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <a class="ws-link" href="materials/exercises/parametric_curves_exercise_th.pdf" target="_blank" rel="noopener"><span class="ws-num">02</span><span class="ws-name">แบบฝึกหัดเส้นโค้งพาราเมตริก</span><svg class="ic ws-go"><use href="#i-arrow"/></svg></a>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/parametric_curves.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <a class="mat" href="materials/exercises/parametric_curves_exercise.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-book"/></svg>แบบฝึกหัด</a>
           </div>
         </li>
     </ol>
@@ -129,12 +130,22 @@
             <div>
               <h4 class="lec-title">ฟังก์ชันค่าเวกเตอร์</h4>
               <p class="lec-desc">เวกเตอร์ ฟังก์ชันค่าเวกเตอร์ แคลคูลัสของฟังก์ชันค่าเวกเตอร์ ความยาวส่วนโค้ง เวกเตอร์สัมผัส และความโค้ง</p>
-              <p class="lec-links"><a href="materials/lectures/vector_valued_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/vector_valued_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <a class="mat" href="materials/exercises/vector_valued_functions_exercise.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-book"/></svg>แบบฝึกหัด</a>
+          </div>
+          <div class="videos">
+            <div class="videos-head"><p class="videos-label">วิดีโอบทเรียน · 6 ตอน</p><a href="https://www.youtube.com/playlist?list=PLH47skEuPwW4" target="_blank" rel="noopener">เล่นทั้งหมด<svg class="ic"><use href="#i-arrow"/></svg></a></div>
+            <ol class="ep-grid">
+              <li><a class="ep" href="https://www.youtube.com/watch?v=Np-O5WXS7bQ&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.1</span><span class="ep-title">นิยาม โดเมน นอร์ม</span></span></a></li>
+              <li><a class="ep" href="https://www.youtube.com/watch?v=IQqPArTgGOA&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.2</span><span class="ep-title">ลิมิต</span></span></a></li>
+              <li><a class="ep" href="https://www.youtube.com/watch?v=T0B6qEk6DRA&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.3</span><span class="ep-title">อนุพันธ์และเวกเตอร์สัมผัส</span></span></a></li>
+              <li><a class="ep" href="https://www.youtube.com/watch?v=Ro7a8Dhk9Cs&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.4</span><span class="ep-title">ปฏิยานุพันธ์และปริพันธ์</span></span></a></li>
+              <li><a class="ep" href="https://www.youtube.com/watch?v=FxmaPTaXZYU&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.5</span><span class="ep-title">ความยาวส่วนโค้ง</span></span></a></li>
+              <li><a class="ep" href="https://www.youtube.com/watch?v=kmUsT6lyrkI&amp;list=PLH47skEuPwW4" target="_blank" rel="noopener"><span class="ep-ic"><svg class="ic"><use href="#i-play"/></svg></span><span class="ep-text"><span class="ep-num">EP.6</span><span class="ep-title">ความโค้ง</span></span></a></li>
+            </ol>
           </div>
         </li>
         <li class="topic-row" id="3d_space">
@@ -143,12 +154,11 @@
             <div>
               <h4 class="lec-title">ปริภูมิสามมิติ</h4>
               <p class="lec-desc">พิกัดฉากสามมิติ เส้นตรง ระนาบ และพื้นผิวของสมการกำลังสอง</p>
-              <p class="lec-links"><a href="materials/lectures/3d_space.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/3d_space.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
     </ol>
@@ -163,12 +173,11 @@
             <div>
               <h4 class="lec-title">ฟังก์ชันค่าจริงของหลายตัวแปร</h4>
               <p class="lec-desc">การหาค่าฟังก์ชัน และโดเมนของฟังก์ชันหลายตัวแปร</p>
-              <p class="lec-links"><a href="materials/lectures/multiple_var_real_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/multiple_var_real_functions.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
         <li class="topic-row" id="limit_continuity">
@@ -177,12 +186,11 @@
             <div>
               <h4 class="lec-title">ลิมิตและความต่อเนื่องของฟังก์ชัน</h4>
               <p class="lec-desc">ลิมิตและความต่อเนื่องของฟังก์ชันหลายตัวแปร</p>
-              <p class="lec-links"><a href="materials/lectures/limit_continuity.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/limit_continuity.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
         <li class="topic-row" id="partial_diff">
@@ -191,12 +199,11 @@
             <div>
               <h4 class="lec-title">อนุพันธ์ย่อยของฟังก์ชัน</h4>
               <p class="lec-desc">อนุพันธ์ย่อย กฎลูกโซ่ และอนุพันธ์ย่อยอันดับสูง</p>
-              <p class="lec-links"><a href="materials/lectures/partial_diff.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/partial_diff.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
         <li class="topic-row" id="diredtional_derivatives">
@@ -205,12 +212,11 @@
             <div>
               <h4 class="lec-title">อนุพันธ์ระบุทิศทาง</h4>
               <p class="lec-desc">อนุพันธ์ระบุทิศทางและเกรเดียนต์</p>
-              <p class="lec-links"><a href="materials/lectures/diredtional_derivatives.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/diredtional_derivatives.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
         <li class="topic-row" id="rel_min_max">
@@ -219,12 +225,11 @@
             <div>
               <h4 class="lec-title">ค่าสุดขีดสัมพัทธ์</h4>
               <p class="lec-desc">ค่าสูงสุดและค่าต่ำสุดสัมพัทธ์ของฟังก์ชันหลายตัวแปร</p>
-              <p class="lec-links"><a href="materials/lectures/rel_min_max.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/rel_min_max.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
         <li class="topic-row" id="multiple_integral">
@@ -233,12 +238,11 @@
             <div>
               <h4 class="lec-title">อินทิกรัลหลายชั้น</h4>
               <p class="lec-desc">อินทิกรัลสองชั้นและอินทิกรัลหลายชั้น</p>
-              <p class="lec-links"><a href="materials/lectures/multiple_integral.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a></p>
             </div>
           </div>
-          <div class="topic-ws">
-            <p class="ws-label">แบบฝึกหัด</p>
-            <p class="ws-note">แบบฝึกหัดเร็ว ๆ นี้</p>
+          <div class="mats">
+            <a class="mat" href="materials/lectures/multiple_integral.pdf" target="_blank" rel="noopener"><svg class="ic"><use href="#i-slides"/></svg>สไลด์</a>
+            <span class="mat-soon">แบบฝึกหัดเร็ว ๆ นี้</span>
           </div>
         </li>
     </ol>
